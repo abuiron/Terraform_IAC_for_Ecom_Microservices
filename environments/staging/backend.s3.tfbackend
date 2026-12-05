@@ -1,0 +1,6 @@
+# Backend settings for every staging stack. Fill in from `terraform output` of the
+# bootstrap stack. scripts/tf.sh adds key = "staging/<stack>.tfstate".
+bucket       = "looksmatter-terraform-state-REPLACE_WITH_AWS_ACCOUNT_ID"
+region       = "ap-south-1"
+encrypt      = true
+use_lockfile = true
