@@ -1,0 +1,32 @@
+# Terraform working directories (provider binaries, module cache)
+**/.terraform/*
+
+# Plans can contain secrets in plain text
+*.tfplan
+*.tfplan.json
+
+# State lives in S3. The bootstrap stack keeps a local state file on purpose:
+# back it up or move it into the bucket (see README → "Step 1 — Bootstrap").
+*.tfstate
+*.tfstate.*
+
+crash.log
+crash.*.log
+
+# Local overrides are for experiments only
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# CLI configuration can hold credentials
+.terraformrc
+terraform.rc
+
+# Never commit secret values. Real secrets go into AWS Secrets Manager, not into files.
+*.secret.tfvars
+*.auto.tfvars
+.env
+payment-gateway*.json
+
+# Commit .terraform.lock.hcl: it pins the exact provider builds everyone uses.
